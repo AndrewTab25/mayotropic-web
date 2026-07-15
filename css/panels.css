@@ -1,0 +1,197 @@
+/* ============================================================
+   panels.css  — estilos especificos de cada tipo de panel
+   ============================================================ */
+
+/* ============ Panel intro ============ */
+.panel-intro {
+  flex-direction: column;
+  text-align: center;
+}
+.intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 0 24px;
+}
+.intro-logo {
+  width: clamp(140px, 22vw, 260px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 40px rgba(0,0,0,0.5));
+}
+.intro-title {
+  font-size: clamp(30px, 5vw, 64px);
+  font-weight: 900;
+  color: var(--c-text);
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+}
+.intro-sub {
+  font-size: clamp(14px, 1.8vw, 20px);
+  color: var(--c-text-muted);
+  letter-spacing: 0.04em;
+}
+.scroll-hint {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: rgba(31,42,42,0.4);
+  backdrop-filter: blur(6px);
+}
+.hint-text {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+.hint-arrow {
+  font-size: 18px;
+  color: var(--c-accent);
+  animation: nudge 1.6s var(--ease) infinite;
+}
+
+/* ============ Panel producto ============ */
+.panel-product {
+  flex-direction: row;
+}
+.panel-index {
+  position: absolute;
+  top: calc(var(--header-h) + 24px);
+  right: clamp(16px, 4vw, 48px);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--c-text);
+  z-index: 5;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+/* Contenedor del video del producto */
+.seq-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  background: #000;
+}
+
+/* Sombras laterales para focalizar y dar legibilidad al texto */
+.panel-product::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 78%, rgba(0,0,0,0.35) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 65%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.caption {
+  position: absolute;
+  left: clamp(20px, 7vw, 120px);
+  bottom: clamp(50px, 13vh, 150px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 90vw;
+}
+.product-name {
+  font-size: clamp(42px, 7.5vw, 120px);
+  font-weight: 900;
+  color: var(--c-text);
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  /* clip-path reveal manejado por JS */
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.6);
+}
+.product-weight {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-bg-dark);
+  background: var(--c-accent);
+  padding: 9px 20px;
+  border-radius: 4px;
+  transform: translateY(20px);
+  opacity: 0;
+  will-change: transform, opacity;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* ============ Panel cierre ============ */
+.panel-outro {
+  flex-direction: column;
+  text-align: center;
+  background: radial-gradient(circle at 50% 40%, rgba(95,168,144,0.15), transparent 60%);
+}
+.outro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 0 24px;
+}
+.outro-logo {
+  width: clamp(120px, 18vw, 200px);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 36px rgba(0,0,0,0.5));
+}
+.outro-title {
+  font-size: clamp(26px, 4.5vw, 56px);
+  font-weight: 900;
+  color: var(--c-text);
+  max-width: 18ch;
+}
+.outro-cta {
+  margin-top: 12px;
+  display: inline-block;
+  padding: 16px 38px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-bg-dark);
+  background: var(--c-accent);
+  border-radius: 4px;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.outro-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(232,200,74,0.35);
+}
+.outro-copy {
+  margin-top: 24px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--c-text-muted);
+}
+
+/* ---------- Mobile: video estatico como fallback ---------- */
+@media (max-width: 768px) {
+  .panel-product { flex-direction: column; }
+  .caption { left: 20px; bottom: 32px; gap: 10px; }
+  .product-name { font-size: 40px; text-shadow: 0 4px 20px rgba(0,0,0,0.7); }
+  .product-weight { font-size: 13px; padding: 7px 16px; }
+  /* En mobile el seq-loader sustituira el <img> por <video autoplay loop> */
+}

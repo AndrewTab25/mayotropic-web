@@ -1,0 +1,54 @@
+/* ============================================================
+   scroll.css  — contenedor de scroll horizontal y track
+   ============================================================ */
+
+/* El marco ocupa toda la viewport; abajo pinning */
+.horizontal-scroll {
+  position: relative;
+  width: 100vw;
+  /* la altura se setea por JS segun el numero de paneles */
+  height: 100vh;
+  z-index: 1;
+}
+
+/* Track de 8 paneles alineados horizontalmente */
+.track {
+  position: absolute;
+  top: 0; left: 0;
+  display: flex;
+  flex-flow: row nowrap;
+  width: 800vw;     /* 8 paneles x 100vw */
+  height: 100vh;
+  will-change: transform;
+}
+
+/* Cada panel ocupa una viewport */
+.panel {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Responsive: scroll-snap en movil ---------- */
+@media (max-width: 768px) {
+  .horizontal-scroll {
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  .track {
+    position: relative;
+    width: 800vw;
+    height: 100vh;
+    transform: none !important;
+  }
+  .panel { scroll-snap-align: center; }
+}

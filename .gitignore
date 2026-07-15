@@ -1,0 +1,16 @@
+# Otros proyectos (no son parte de este proyecto)
+generative-ai-workspace/
+mayotropic/
+mayotropic-horizontal-scroll/
+mayotropic-scroll-v2/
+ui-ux-pro-max-starter/
+m/
+
+# Secuencias de frames (ya no se usan)
+assets/sequences/
+
+# Temporales
+*.tmp
+*.bak
+__pycache__/
+node_modules/
