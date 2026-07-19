@@ -63,6 +63,14 @@
     v.pause();
   }
 
+  // Overlay de transicion premium
+  const transitionOverlay = document.querySelector('.transition-overlay');
+  function flashTransition() {
+    if (!transitionOverlay) return;
+    transitionOverlay.classList.add('active');
+    setTimeout(() => transitionOverlay.classList.remove('active'), 400);
+  }
+
   // Para cada panel: precargar el video
   panels.forEach((panel) => {
     if (!panel.classList.contains('panel-product')) return;
@@ -71,7 +79,7 @@
     v.load();
   });
 
-  // Trigger: reproducir cuando el panel llega al centro
+  // Trigger: reproducir cuando el panel llega al centro + efecto premium
   panels.forEach((panel) => {
     if (!panel.classList.contains('panel-product')) return;
 
@@ -80,8 +88,8 @@
       containerAnimation: containerAnimation,
       start: 'center 60%',
       end: 'center 40%',
-      onEnter: () => playVideo(panel),
-      onEnterBack: () => playVideo(panel),
+      onEnter: () => { flashTransition(); playVideo(panel); },
+      onEnterBack: () => { flashTransition(); playVideo(panel); },
       onLeave: () => pauseVideo(panel),
       onLeaveBack: () => pauseVideo(panel),
     });
